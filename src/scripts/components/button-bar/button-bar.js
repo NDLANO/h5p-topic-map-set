@@ -31,13 +31,15 @@ export default class ButtonBar {
 
     if (this.params.position === 'bottom') {
       this.dom.setAttribute(
-        'aria-label', Dictionary.get('a11y.navigationBottom')
+        'aria-label',
+        Dictionary.get('a11y.navigationBottom')
       );
       this.dom.classList.add('border-top');
     }
     else if (this.params.position === 'top') {
       this.dom.setAttribute(
-        'aria-label', Dictionary.get('a11y.navigationTop')
+        'aria-label',
+        Dictionary.get('a11y.navigationTop')
       );
       this.dom.classList.add('border-bottom');
     }
@@ -110,7 +112,8 @@ export default class ButtonBar {
    */
   setAnnouncerText(html) {
     this.roundAnnouncer.innerHTML = DOMPurify.sanitize(
-      html, { USE_PROFILES: { html: true } }
+      html,
+      { USE_PROFILES: { html: true } }
     );
   }
 
@@ -139,7 +142,8 @@ export default class ButtonBar {
   handleKeydown(event) {
     if (event.code === 'ArrowLeft' || event.code === 'ArrowUp') {
       if (
-        this.currentTabbableButton === 'right') {
+        this.currentTabbableButton === 'right'
+      ) {
         this.setButtonTabbable('left');
       }
       else {
